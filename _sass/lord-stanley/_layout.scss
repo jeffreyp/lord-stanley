@@ -300,6 +300,24 @@
     color: $brand-color;
 }
 
+// All-posts index page (/posts/)
+.post-index-year {
+    @include relative-font-size(1.25);
+}
+
+.post-index-list {
+    list-style: none;
+    margin-left: 0;
+
+    li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding: ($spacing-unit * .25) 0;
+	border-bottom: 1px solid $border-color-01;
+    }
+}
+
 .post-link {
     display: block;
     @include relative-font-size(1.5);
