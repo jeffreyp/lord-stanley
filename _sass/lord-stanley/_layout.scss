@@ -533,6 +533,13 @@
     }
 }
 
+.sidebar-widget-more {
+    display: block;
+    margin-top: $spacing-unit * .33;
+    font-size: $small-font-size;
+    text-align: right;
+}
+
 // Calendar widget
 .cal-nav {
     display: flex;

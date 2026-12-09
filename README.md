@@ -299,6 +299,10 @@ Each post displays its categories and tags as badges below the byline, linking t
 
 This feature requires `categories` and `tags` to be enabled in the `jekyll-archives` config shown above.
 
+### All Posts Page
+
+The theme ships a paginated `/posts/` page listing every post site-wide, using the same layout as the homepage. The sidebar "Recent Posts" widget always links to it with a "View all posts" link. Link to `/posts/` from `header_pages` too if you want it in the site navigation.
+
 ### Post Navigation
 
 Post pages automatically show "Older" / "Newer" links to the adjacent posts (by publish date) at the bottom of the article. No configuration is needed; this uses Jekyll's built-in `page.previous`/`page.next`.
@@ -373,6 +377,7 @@ lord-stanley/
 ├── assets/                      # Compiled assets
 ├── tags.html                    # Site-wide tag index (/tags/)
 ├── categories.html              # Site-wide category index (/categories/)
+├── posts.html                   # Paginated, site-wide post index (/posts/)
 ├── _config.yml                  # Theme defaults, packaged with the gem
 └── _config.demo.yml             # Demo site settings, not packaged
 ```
