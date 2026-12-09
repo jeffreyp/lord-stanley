@@ -26,6 +26,7 @@ theme: lord-stanley
 # in order as they should show up.
 header_pages:
   - about.md
+  - posts.html
 
 # Google Analytics
 google_analytics: GA_MEASUREMENT_ID # Replace with your Google Analytics 4 measurement ID (e.g., G-XXXXXXXXXX)
