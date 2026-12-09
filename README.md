@@ -301,7 +301,7 @@ This feature requires `categories` and `tags` to be enabled in the `jekyll-archi
 
 ### All Posts Page
 
-The theme ships a paginated `/posts/` page listing every post site-wide, using the same layout as the homepage. The sidebar "Recent Posts" widget always links to it with a "View all posts" link. Link to `/posts/` from `header_pages` too if you want it in the site navigation.
+The theme ships a `/posts/` page listing every post site-wide by title and date, grouped by year, newest first — no excerpts, no pagination. The sidebar "Recent Posts" widget always links to it with a "View all posts" link. Link to `/posts/` from `header_pages` too if you want it in the site navigation.
 
 ### Post Navigation
 
