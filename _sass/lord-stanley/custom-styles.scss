@@ -64,8 +64,63 @@
     margin: 1rem 0 !important;
 }
 
+// Captioned images (_includes/figure.html): the figure floats, not the image,
+// so the caption stays with it. Reset the image rules above inside a figure.
+.post-content .post-figure,
+.page-content .post-figure,
+.post-list .post-figure {
+    float: right;
+    clear: right;
+    max-width: 300px;
+    margin: 0 0 1rem 1rem;
+
+    img {
+        float: none !important;
+        display: block !important;
+        max-width: 100% !important;
+        height: auto;
+        margin: 0 !important;
+    }
+
+    figcaption {
+        margin-top: 0.4rem;
+        font-size: 0.85em;
+        line-height: 1.4;
+        color: var(--grey-color);
+        text-align: center;
+    }
+
+    &.photo-left {
+        float: left;
+        margin: 0 1rem 1rem 0;
+    }
+
+    &.photo-center {
+        float: none;
+        margin: 1rem auto;
+    }
+
+    &.photo-full-width {
+        float: none;
+        max-width: 100%;
+        margin: 1rem 0;
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
 // Responsive adjustments
 @media screen and (max-width: 600px) {
+    .post-content .post-figure,
+    .page-content .post-figure,
+    .post-list .post-figure {
+        float: none;
+        max-width: 100%;
+        margin: 1rem auto;
+    }
+
     .post-content img:first-of-type,
     .page-content img:first-of-type,
     .post-list img:first-of-type {

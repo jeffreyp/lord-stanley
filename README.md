@@ -317,6 +317,27 @@ _posts/YYYY-MM-DD-title.md
 
 Create pages as Markdown files in your root directory or in subdirectories.
 
+### Image Captions
+
+Use the `figure` include to show an image with a caption underneath:
+
+```liquid
+{% include figure.html src="/assets/images/landing.jpg"
+   caption="Source: U.S. Army / *Gaetano Faillace*"
+   alt="Soldiers wading ashore"
+   class="photo-full-width" %}
+```
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `src` | yes | Image path; `relative_url` is applied |
+| `caption` | no | Text under the image; Markdown (links, emphasis) is allowed |
+| `alt` | no | Alt text; defaults to the caption with formatting removed |
+| `class` | no | `photo-left`, `photo-center` or `photo-full-width`; without one, the figure floats right like other post images |
+| `style` | no | Inline style for the `<img>`, e.g. `aspect-ratio:4/3; object-fit:cover` |
+
+Plain Markdown images (`![alt](src)`) keep working as before for images that don't need a caption.
+
 ## Customization
 
 ### Overriding Theme Files
@@ -362,6 +383,7 @@ lord-stanley/
 │   ├── head.html                # HTML head section
 │   ├── header.html              # Site header
 │   ├── footer.html              # Site footer
+│   ├── figure.html              # Captioned image
 │   ├── sidebar.html             # Sidebar (includes widgets below)
 │   ├── sidebar-recent-posts.html # Recent posts widget
 │   ├── sidebar-calendar.html    # Interactive calendar widget

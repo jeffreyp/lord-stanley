@@ -1,0 +1,15 @@
+{%- comment -%}
+  Image with an optional caption.
+    src     (required) image path, passed through relative_url
+    caption (optional) shown under the image; Markdown allowed
+    alt     (optional) alt text; defaults to the caption with Markdown stripped
+    class   (optional) photo-left, photo-center or photo-full-width (default floats right)
+    style   (optional) inline style for the <img>
+{%- endcomment -%}
+{%- assign figure_alt = include.alt | default: include.caption | markdownify | strip_html | strip -%}
+<figure class="post-figure{% if include.class %} {{ include.class }}{% endif %}">
+  <img src="{{ include.src | relative_url }}" alt="{{ figure_alt | escape }}" loading="lazy"{% if include.style %} style="{{ include.style }}"{% endif %}>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+  {%- endif %}
+</figure>
