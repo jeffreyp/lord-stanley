@@ -82,6 +82,14 @@
         margin: 0 !important;
     }
 
+    // The image links to its full-size file by default.
+    .post-figure-link {
+        display: block;
+        cursor: zoom-in;
+        border: 0;
+        text-decoration: none;
+    }
+
     figcaption {
         margin-top: 0.4rem;
         font-size: 0.85em;
@@ -108,6 +116,70 @@
         img {
             width: 100%;
         }
+    }
+}
+
+// Lightbox for figure images (assets/js/site.js).
+.figure-lightbox {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--background-color);
+    color: var(--text-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.8);
+    }
+
+    img {
+        display: block;
+        max-width: calc(95vw - 2rem);
+        max-height: calc(95vh - 7rem);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+.figure-lightbox-caption {
+    max-width: 60ch;
+    font-size: 0.9em;
+    line-height: 1.4;
+    color: var(--grey-color);
+    text-align: center;
+}
+
+.figure-lightbox-full {
+    font-size: 0.85em;
+}
+
+.figure-lightbox-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background: rgba(0, 0, 0, 0.85);
     }
 }
 

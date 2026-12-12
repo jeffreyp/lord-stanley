@@ -100,3 +100,69 @@
 
   render(currentYear, currentMonth);
 })();
+
+// Figure lightbox: a click on a figure's image opens the full-size image in an
+// overlay on the page instead of navigating away. Esc, the close button or a
+// click outside the image closes it. Modified clicks (new tab etc.) and
+// browsers without <dialog> fall through to the plain link.
+(function () {
+  if (!document.querySelector('a.post-figure-link')) return;
+  if (typeof HTMLDialogElement !== 'function') return;
+
+  var dialog = document.createElement('dialog');
+  dialog.className = 'figure-lightbox';
+  dialog.setAttribute('aria-label', 'Image viewer');
+
+  var closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'figure-lightbox-close';
+  closeBtn.setAttribute('aria-label', 'Close');
+  closeBtn.textContent = '×';
+
+  var img = document.createElement('img');
+
+  var caption = document.createElement('div');
+  caption.className = 'figure-lightbox-caption';
+
+  var full = document.createElement('a');
+  full.className = 'figure-lightbox-full';
+  full.target = '_blank';
+  full.rel = 'noopener';
+  full.textContent = 'Open full size in a new tab';
+
+  dialog.appendChild(closeBtn);
+  dialog.appendChild(img);
+  dialog.appendChild(caption);
+  dialog.appendChild(full);
+  document.body.appendChild(dialog);
+
+  closeBtn.addEventListener('click', function () { dialog.close(); });
+  // A click on the backdrop targets the dialog itself.
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', function () { img.removeAttribute('src'); });
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.post-figure-link');
+    if (!link) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!/\.(jpe?g|png|gif|webp|avif|svg)([?#]|$)/i.test(link.getAttribute('href'))) return;
+    e.preventDefault();
+
+    var thumb = link.querySelector('img');
+    img.src = link.href;
+    img.alt = thumb ? thumb.alt : '';
+
+    caption.textContent = '';
+    var figcaption = link.closest('figure') && link.closest('figure').querySelector('figcaption');
+    if (figcaption) {
+      var copy = figcaption.cloneNode(true);
+      while (copy.firstChild) caption.appendChild(copy.firstChild);
+    }
+    caption.hidden = !figcaption;
+
+    full.href = link.href;
+    dialog.showModal();
+  });
+})();

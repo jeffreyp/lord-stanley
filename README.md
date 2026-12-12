@@ -335,6 +335,9 @@ Use the `figure` include to show an image with a caption underneath:
 | `alt` | no | Alt text; defaults to the caption with formatting removed |
 | `class` | no | `photo-left`, `photo-center` or `photo-full-width`; without one, the figure floats right like other post images |
 | `style` | no | Inline style for the `<img>`, e.g. `aspect-ratio:4/3; object-fit:cover` |
+| `link` | no | Where clicking the image goes. Defaults to the full-size image, so a figure shown small can be opened at full resolution; `link=false` turns the link off |
+
+Clicking a linked figure image opens it full size in an overlay on the page, with its caption; Esc, the × button or a click outside the image closes it. Cmd/Ctrl-click still opens the image in a new tab, and without JavaScript the link goes straight to the image.
 
 Plain Markdown images (`![alt](src)`) keep working as before for images that don't need a caption.
 

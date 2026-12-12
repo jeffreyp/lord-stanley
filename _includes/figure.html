@@ -5,10 +5,20 @@
     alt     (optional) alt text; defaults to the caption with Markdown stripped
     class   (optional) photo-left, photo-center or photo-full-width (default floats right)
     style   (optional) inline style for the <img>
+    link    (optional) where clicking the image goes; defaults to the full-size
+            image (src). Pass link=false for an image that isn't a link.
 {%- endcomment -%}
 {%- assign figure_alt = include.alt | default: include.caption | markdownify | strip_html | strip -%}
+{%- assign figure_link = include.link | default: include.src -%}
+{%- if include.link == false or include.link == "false" -%}{%- assign figure_link = nil -%}{%- endif -%}
 <figure class="post-figure{% if include.class %} {{ include.class }}{% endif %}">
+  {%- if figure_link %}
+  <a class="post-figure-link" href="{{ figure_link | relative_url }}">
+  {%- endif %}
   <img src="{{ include.src | relative_url }}" alt="{{ figure_alt | escape }}" loading="lazy"{% if include.style %} style="{{ include.style }}"{% endif %}>
+  {%- if figure_link %}
+  </a>
+  {%- endif %}
   {%- if include.caption %}
   <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
   {%- endif %}
