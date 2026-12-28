@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Include indirect gems (e.g. nokogiri), which bundler-audit also checks.
+    allow:
+      - dependency-type: all
     groups:
       bundler:
         patterns: ["*"]
